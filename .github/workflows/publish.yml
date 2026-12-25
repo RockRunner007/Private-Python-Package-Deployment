@@ -21,5 +21,6 @@ jobs:
           python -m build --no-isolation
       - name: Check that the package installs
         run: |
-          python -m pip install --only-binary :all: --no-deps dist/*.whl
+          version=$(ls dist/*.whl | cut -d- -f2)
+          python -m pip install --only-binary :all: --no-index --no-deps --find-links dist "my_package==$version"
           cd /tmp && python -c "import my_package"
